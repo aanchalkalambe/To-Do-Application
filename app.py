@@ -6,9 +6,9 @@ app = Flask(__name__)
 # Configure MySQL Database Connection
 db = mysql.connector.connect(
     host="localhost",
-    user="your_username",
-    password="your_password",
-    database="todo_db"
+    user="aanchalkalambe",
+    password="Aanchal@123",
+    database="mysql"
 )
 cursor = db.cursor()
 
@@ -20,12 +20,11 @@ def index():
     cursor.execute("SELECT * FROM tasks")
     tasks = cursor.fetchall()
     return render_template('index.html', tasks=tasks)
-    app.run(debug=True)
 
 @app.route('/add', methods=['POST'])
 def add_task():
     task = request.form['task']
-    cursor.execute("INSERT INTO tasks (task, status) VALUES (%s, %s)", (task, False))
+    cursor.execute("INSERT INTO tasks (title, status) VALUES (%s, %s)", (task, False))
     db.commit()
     return redirect('/')
 
@@ -36,4 +35,4 @@ def delete_task(task_id):
     return redirect('/')
 
 if __name__ == '__main__':
-    
+    app.run(debug=True)
